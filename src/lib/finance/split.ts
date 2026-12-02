@@ -1,0 +1,3 @@
+﻿export function formatRupiah(value:number):string{if(!Number.isSafeInteger(value))return "—";return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value)}
+/** Shares indivisible Rupiah one by one in input order. */
+export function splitEqually(total:number,count:number):number[]{if(!Number.isSafeInteger(total)||total<0)throw new RangeError("Total must be a non-negative safe integer.");if(!Number.isSafeInteger(count)||count<1||count>100)throw new RangeError("Participant count must be between 1 and 100.");const base=Math.floor(total/count),remainder=total%count;return Array.from({length:count},(_,i)=>base+(i<remainder?1:0))}
